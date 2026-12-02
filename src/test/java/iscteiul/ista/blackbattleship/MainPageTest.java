@@ -13,7 +13,9 @@ import java.time.Duration;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-public class MainPageTest {
+public class
+
+MainPageTest {
     private WebDriver driver;
     private MainPage mainPage;
 
