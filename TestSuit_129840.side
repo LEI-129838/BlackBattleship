@@ -1,0 +1,150 @@
+{
+  "id": "c5b86571-045a-4eb2-a3d7-c33d62c41150",
+  "version": "2.0",
+  "name": "TestSuit_129840",
+  "url": "https://papergames.io/en/battleship",
+  "tests": [{
+    "id": "f6265c02-8996-4ff5-871b-cea2365cd081",
+    "name": "UserStoryTest5",
+    "commands": [{
+      "id": "082dca43-7b7a-4132-8ec7-b2a09f7b7eec",
+      "comment": "",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "34c44c1e-bb43-467b-9f06-9e1ab82b9d64",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1461x885",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "fade113a-20a1-4143-863b-a04f277be557",
+      "comment": "Click \"Play vs Robot\"",
+      "command": "click",
+      "target": "css=.w-100:nth-child(2) > .btn > .front",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn > .front", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]", "xpath:position"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "0add8932-7901-4601-9f93-15a376a1b847",
+    "name": "UserStoryTest6",
+    "commands": [{
+      "id": "a6634bce-76ff-44b9-bfca-eca977d2ed8c",
+      "comment": "",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "5c04c01b-819b-4240-b089-e61bec2ca695",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1461x885",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "a3e95bea-b1d9-4ce8-8e55-eca89860c1bb",
+      "comment": "Open settings",
+      "command": "click",
+      "target": "css=.cdk-focused > .mat-mdc-button-touch-target",
+      "targets": [
+        ["css=.cdk-focused > .mat-mdc-button-touch-target", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/button/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "d8b2d4dd-5920-4b1b-a24a-8f333b7d9a58",
+      "comment": "Click \"Custom Options\"",
+      "command": "click",
+      "target": "css=.btn-sm:nth-child(2)",
+      "targets": [
+        ["css=.btn-sm:nth-child(2)", "css:finder"],
+        ["xpath=//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div[4]/button[2]", "xpath:idRelative"],
+        ["xpath=//button[2]", "xpath:position"],
+        ["xpath=//button[contains(.,'Custom options')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "6cff0aa4-6cf3-459b-b5fb-b6dea22a38fb",
+    "name": "UserStoryTest7",
+    "commands": [{
+      "id": "e6bbf823-51f6-4e36-b862-afa550e9d7ba",
+      "comment": "",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "784d5e06-3dc1-4577-9460-8dd8c359a52c",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1461x885",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "2edb4c0f-182a-4722-945c-90f7fb328899",
+      "comment": "Click \"Play with Friend\"",
+      "command": "click",
+      "target": "css=.pg-card > .w-100:nth-child(1) .flex-grow-1",
+      "targets": [
+        ["css=.pg-card > .w-100:nth-child(1) .flex-grow-1", "css:finder"],
+        ["xpath=//app-juicy-button/button/span[2]/span", "xpath:position"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "cf852665-d4bc-45d2-a5ed-100416bc2b4e",
+    "name": "UserStoryTest8",
+    "commands": [{
+      "id": "5ddc62f4-3f8f-4f2d-aaa3-9f2ae657a101",
+      "comment": "",
+      "command": "open",
+      "target": "https://papergames.io/en/battleship",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "c2ed7360-a971-41d6-8a0e-5dc590e18c75",
+      "comment": "",
+      "command": "setWindowSize",
+      "target": "1340x695",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "a0239567-d034-4c36-bafb-b67c878a5977",
+      "comment": "Click \"Play vs Robot\"",
+      "command": "click",
+      "target": "css=.w-100:nth-child(2) > .btn .flex-grow-1",
+      "targets": [
+        ["css=.w-100:nth-child(2) > .btn .flex-grow-1", "css:finder"],
+        ["xpath=//app-juicy-button[2]/button/span[2]/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "44c7c7d0-8804-4714-801c-84a2b8e9c188",
+      "comment": "Play",
+      "command": "click",
+      "target": "css=[id^='board_ai-'] > tr:nth-child(6) > td:nth-child(3)",
+      "targets": [
+        ["css=.target", "css:finder"]
+      ],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "f8f15a30-a1e4-456c-9091-97164c090548",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": []
+  }],
+  "urls": ["https://papergames.io/en/battleship"],
+  "plugins": []
+}
