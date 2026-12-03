@@ -32,7 +32,7 @@
 | *US09* | *Como* utilizador, *quero* aceder à área de conversa (chat) e enviar mensagens ou emojis, *para* comunicar com outros jogadores. | /en/chat e /en/battleship |
 | *US10* | *Como* organizador, *quero* criar um novo torneio configurado para Battleships, *para* competir com vários jogadores. | /en/t/create-tournament?game=Battleships |
 | *US11* | *Como* participante, *quero* consultar a lista dos meus torneios e abrir a página de um torneio específico, *para* acompanhar o estado da competição. | /en/t/my-tournaments |
-| *US12* | *Como* utilizador, *quero* aceder à página de amigos, *para* gerir os meus contactos e convidar colegas para jogar. | /en/friends |
+| *US12* | *Como* jogador, *quero* consultar a classificação dos jogadores de Battleship, *para* conhecer as posições e pontuações dos melhores jogadores. | /en/battleship |
 | *US13* | *Como* utilizador, *quero* explorar a loja virtual (avatares, emojis e moedas virtuais), *para* personalizar o meu perfil de jogador. | /en/shop (/avatars, /emojis, /virtual-coins) |
 | *US14* | *Como* visitante, *quero* aceder à página inicial da plataforma e selecionar o jogo Battleship no catálogo, *para* entrar na área de jogo. | /en/ → /en/battleship |
 | *US15* | *Como* utilizador, *quero* consultar o registo de atualizações (Changelog), *para* conhecer as novidades e melhorias implementadas no site. | /en/changelog |
