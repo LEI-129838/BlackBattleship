@@ -16,7 +16,7 @@
 | *US03* | *Como* jogador, *quero* iniciar uma partida contra um robot, *para* jogar imediatamente a solo sem esperar por outro utilizador. | /en/battleship |
 | *US04* | *Como* jogador, *quero* consultar o histórico de partidas filtrado por Battleships, *para* rever os resultados dos meus jogos anteriores. | /en/match-history?gameType=Battleships |
 | *US05* | *Como* jogador, *quero* posicionar manualmente os meus navios na grelha antes da partida começar, *para* definir a minha disposição defensiva. | /en/battleship |
-| *US06* | *Como* jogador, *quero* rodar a orientação dos navios ou gerar uma frota aleatória automaticamente, *para* preparar rapidamente o meu tabuleiro. | /en/battleship |
+| *US06* | *Como* jogador, *quero* editar as opções de jogo antes de iniciar a partida, *para* variar a duração do jogo. | /en/battleship |
 | *US07* | *Como* jogador, *quero* criar e copiar uma ligação (link) de convite privada, *para* desafiar um colega do grupo para uma partida. | /en/battleship |
 | *US08* | *Como* jogador em partida, *quero* disparar sobre células da grelha adversária e visualizar o feedback (água, navio atingido ou afundado), *para* tentar vencer o jogo. | /en/battleship |
 | *US09* | *Como* utilizador, *quero* aceder à área de conversa (chat) e enviar mensagens ou emojis, *para* comunicar com outros jogadores. | /en/chat e /en/battleship |
