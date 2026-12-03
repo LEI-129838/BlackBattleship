@@ -1,4 +1,4 @@
-package iscteiul.ista.blackbattleship.testsuit129840.userstory;
+package iscteiul.ista.blackbattleship.userstories129840;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
@@ -11,25 +11,19 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 
 /**
- * Page Object para a User Story 08 ({@code UserStoryTest8}): disparar sobre células da grelha
- * adversária e visualizar o feedback (água, navio atingido ou afundado).
+ * Page Object para a User Story 07 ({@code UserStoryTest7}): criar e copiar uma ligação (link)
+ * de convite privada para desafiar um colega do grupo.
  */
-public class UserStory8 {
+public class UserStory7 {
 
     /** URL da página do jogo Battleship. */
     public static final String BATTLESHIP_URL = "https://papergames.io/en/battleship";
 
-    /** Localizador CSS do botão "Play vs Robot". */
-    private static final String PLAY_VS_ROBOT_LABEL_CSS = ".w-100:nth-child(2) > .btn .flex-grow-1";
+    /** Localizador CSS do botão "Play with Friend". */
+    private static final String PLAY_WITH_FRIEND_CSS = ".pg-card > .w-100:nth-child(1) .flex-grow-1";
 
-    /** Localizador XPath do botão "Play vs Robot". */
-    private static final String PLAY_VS_ROBOT_LABEL_XPATH = "//app-juicy-button[2]/button/span[2]/span";
-
-    /** Localizador CSS da célula alvo na grelha da IA (linha 6, coluna 3). */
-    private static final String ENEMY_BOARD_CELL_CSS = "[id^='board_ai-'] > tr:nth-child(6) > td:nth-child(3)";
-
-    /** Localizador CSS de elemento alvo/feedback na grelha. */
-    private static final String TARGET_CSS = ".target";
+    /** Localizador XPath do botão "Play with Friend". */
+    private static final String PLAY_WITH_FRIEND_XPATH = "//app-juicy-button/button/span[2]/span";
 
     private final WebDriver driver;
     private final WebDriverWait wait;
@@ -40,7 +34,7 @@ public class UserStory8 {
      *
      * @param driver instância ativa do {@link WebDriver}
      */
-    public UserStory8(WebDriver driver) {
+    public UserStory7(WebDriver driver) {
         this(driver, Duration.ofSeconds(10), 600L);
     }
 
@@ -51,7 +45,7 @@ public class UserStory8 {
      * @param timeout      tempo máximo de espera explícita
      * @param humanDelayMs pausa em milissegundos entre ações
      */
-    public UserStory8(WebDriver driver, Duration timeout, long humanDelayMs) {
+    public UserStory7(WebDriver driver, Duration timeout, long humanDelayMs) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, timeout);
         this.humanDelayMs = humanDelayMs;
@@ -71,25 +65,16 @@ public class UserStory8 {
     }
 
     /**
-     * Inicia a partida contra o robot.
+     * Clica em "Play with Friend" para iniciar o fluxo de convite privado.
      */
-    public void clickPlayVsRobot() {
+    public void clickPlayWithFriend() {
         WebElement button;
         try {
-            button = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector(PLAY_VS_ROBOT_LABEL_CSS)));
+            button = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector(PLAY_WITH_FRIEND_CSS)));
         } catch (Exception ignored) {
-            button = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(PLAY_VS_ROBOT_LABEL_XPATH)));
+            button = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(PLAY_WITH_FRIEND_XPATH)));
         }
         button.click();
-        pauseHuman();
-    }
-
-    /**
-     * Dispara sobre a célula da grelha adversária registada no cenário.
-     */
-    public void fireAtCell() {
-        WebElement cell = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector(ENEMY_BOARD_CELL_CSS)));
-        cell.click();
         pauseHuman();
     }
 
@@ -101,15 +86,6 @@ public class UserStory8 {
     public boolean isOnBattleshipPage() {
         wait.until(ExpectedConditions.urlContains("/en/battleship"));
         return driver.getCurrentUrl().contains("/en/battleship");
-    }
-
-    /**
-     * Indica se existe algum elemento {@code .target} presente na página.
-     *
-     * @return {@code true} se houver elementos com a classe {@code target}
-     */
-    public boolean hasTargetElement() {
-        return !driver.findElements(By.cssSelector(TARGET_CSS)).isEmpty();
     }
 
     private void waitForPageReady() {

@@ -1,4 +1,4 @@
-package iscteiul.ista.blackbattleship.testsuit129840.userstory;
+package iscteiul.ista.blackbattleship.userstories129840;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
