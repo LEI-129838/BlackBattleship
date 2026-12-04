@@ -1,4 +1,4 @@
-package iscteiul.ista.blackbattleship.testsuit129840.userstory;
+package iscteiul.ista.blackbattleship;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
@@ -11,19 +11,25 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 
 /**
- * Page Object para a User Story 05 ({@code UserStoryTest5}): posicionar manualmente os navios
- * na grelha antes de a partida começar em {@code papergames.io/en/battleship}.
+ * Page Object para a User Story 08 ({@code UserStoryTest8}): disparar sobre células da grelha
+ * adversária e visualizar o feedback (água, navio atingido ou afundado).
  */
-public class UserStory5 {
+public class UserStory8 {
 
     /** URL da página do jogo Battleship. */
     public static final String BATTLESHIP_URL = "https://papergames.io/en/battleship";
 
-    /** Localizador CSS do botão "Play vs Robot" para entrar no fluxo de preparação/grelha. */
-    private static final String PLAY_VS_ROBOT_FRONT_CSS = ".w-100:nth-child(2) > .btn > .front";
+    /** Localizador CSS do botão "Play vs Robot". */
+    private static final String PLAY_VS_ROBOT_LABEL_CSS = ".w-100:nth-child(2) > .btn .flex-grow-1";
 
-    /** Localizador XPath de apoio para o botão "Play vs Robot". */
-    private static final String PLAY_VS_ROBOT_FRONT_XPATH = "//app-juicy-button[2]/button/span[2]";
+    /** Localizador XPath do botão "Play vs Robot". */
+    private static final String PLAY_VS_ROBOT_LABEL_XPATH = "//app-juicy-button[2]/button/span[2]/span";
+
+    /** Localizador CSS da célula alvo na grelha da IA (linha 6, coluna 3). */
+    private static final String ENEMY_BOARD_CELL_CSS = "[id^='board_ai-'] > tr:nth-child(6) > td:nth-child(3)";
+
+    /** Localizador CSS de elemento alvo/feedback na grelha. */
+    private static final String TARGET_CSS = ".target";
 
     private final WebDriver driver;
     private final WebDriverWait wait;
@@ -34,7 +40,7 @@ public class UserStory5 {
      *
      * @param driver instância ativa do {@link WebDriver}
      */
-    public UserStory5(WebDriver driver) {
+    public UserStory8(WebDriver driver) {
         this(driver, Duration.ofSeconds(10), 600L);
     }
 
@@ -45,7 +51,7 @@ public class UserStory5 {
      * @param timeout      tempo máximo de espera explícita
      * @param humanDelayMs pausa em milissegundos entre ações
      */
-    public UserStory5(WebDriver driver, Duration timeout, long humanDelayMs) {
+    public UserStory8(WebDriver driver, Duration timeout, long humanDelayMs) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, timeout);
         this.humanDelayMs = humanDelayMs;
@@ -65,16 +71,25 @@ public class UserStory5 {
     }
 
     /**
-     * Clica em "Play vs Robot" para iniciar a preparação da partida e aceder à grelha.
+     * Inicia a partida contra o robot.
      */
     public void clickPlayVsRobot() {
         WebElement button;
         try {
-            button = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector(PLAY_VS_ROBOT_FRONT_CSS)));
+            button = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector(PLAY_VS_ROBOT_LABEL_CSS)));
         } catch (Exception ignored) {
-            button = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(PLAY_VS_ROBOT_FRONT_XPATH)));
+            button = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(PLAY_VS_ROBOT_LABEL_XPATH)));
         }
         button.click();
+        pauseHuman();
+    }
+
+    /**
+     * Dispara sobre a célula da grelha adversária registada no cenário.
+     */
+    public void fireAtCell() {
+        WebElement cell = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector(ENEMY_BOARD_CELL_CSS)));
+        cell.click();
         pauseHuman();
     }
 
@@ -86,6 +101,15 @@ public class UserStory5 {
     public boolean isOnBattleshipPage() {
         wait.until(ExpectedConditions.urlContains("/en/battleship"));
         return driver.getCurrentUrl().contains("/en/battleship");
+    }
+
+    /**
+     * Indica se existe algum elemento {@code .target} presente na página.
+     *
+     * @return {@code true} se houver elementos com a classe {@code target}
+     */
+    public boolean hasTargetElement() {
+        return !driver.findElements(By.cssSelector(TARGET_CSS)).isEmpty();
     }
 
     private void waitForPageReady() {
