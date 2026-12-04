@@ -1,0 +1,288 @@
+{
+  "id": "5aaf29b2-9633-4f5f-afc4-64cbeff60395",
+  "version": "2.0",
+  "name": "TestSuite_129827",
+  "url": "https://papergames.io/en",
+  "tests": [{
+    "id": "dae4b629-c00e-4366-9075-1782374cba99",
+    "name": "UserStoryTest12",
+    "commands": [{
+      "id": "e71f2db4-f9f9-4aa4-888f-b7f27aca01fa",
+      "comment": "Abrir página inicial",
+      "command": "open",
+      "target": "https://papergames.io/en/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "cabd789f-279e-4bca-9535-11655765f8de",
+      "comment": "Seleciona o jogo BattleShip",
+      "command": "click",
+      "target": "css=.game-item:nth-child(1) .img-fluid",
+      "targets": [
+        ["css=.game-item:nth-child(1) .img-fluid", "css:finder"],
+        ["xpath=//img[@alt='Battleship']", "xpath:img"],
+        ["xpath=//a/div/div/img", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "a609cf83-a698-44c5-bc36-e197c6b73874",
+      "comment": "",
+      "command": "mouseOver",
+      "target": "linkText=See all",
+      "targets": [
+        ["linkText=See all", "linkText"],
+        ["css=.w-100 > .text-end > .btn", "css:finder"],
+        ["xpath=//a[contains(text(),'See all')]", "xpath:link"],
+        ["xpath=//a[contains(@href, '/en/t/G5UTcZDoq')]", "xpath:href"],
+        ["xpath=//div[2]/a", "xpath:position"],
+        ["xpath=//a[contains(.,'See all')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "bde6a2db-6e2f-40ec-b89b-d66b81fa66ec",
+      "comment": "Seleciona opção de ver classificação diária inteira",
+      "command": "click",
+      "target": "linkText=See all",
+      "targets": [
+        ["linkText=See all", "linkText"],
+        ["css=.w-100 > .text-end > .btn", "css:finder"],
+        ["xpath=//a[contains(text(),'See all')]", "xpath:link"],
+        ["xpath=//a[contains(@href, '/en/t/G5UTcZDoq')]", "xpath:href"],
+        ["xpath=//div[2]/a", "xpath:position"],
+        ["xpath=//a[contains(.,'See all')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "c16e175e-8ed9-4577-9997-9100da146f8a",
+    "name": "UserStoryTest9",
+    "commands": [{
+      "id": "b7e9a6e4-bb11-4f9f-b047-ed17542bee62",
+      "comment": "Abre pagina inicial",
+      "command": "open",
+      "target": "https://papergames.io/en/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "2dd0e50c-92e2-4116-8a6c-0b09bce2914f",
+      "comment": "Seleciona menu Messaging",
+      "command": "click",
+      "target": "css=.align-items-center > .hide-if-collapsed",
+      "targets": [
+        ["css=.align-items-center > .hide-if-collapsed", "css:finder"],
+        ["xpath=//a/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Messaging')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "e5163e54-9530-4971-89c5-afabc59cd328",
+      "comment": "Seleciona campo de texto",
+      "command": "click",
+      "target": "id=mat-input-serverApp0",
+      "targets": [
+        ["id=mat-input-serverApp0", "id"],
+        ["css=#mat-input-serverApp0", "css:finder"],
+        ["xpath=//textarea[@id='mat-input-serverApp0']", "xpath:attributes"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "a05e5c5e-5fe6-4626-99ad-822e21eeba9b",
+      "comment": "",
+      "command": "mouseOver",
+      "target": "css=.bg-secondary > .mat-mdc-button-touch-target",
+      "targets": [
+        ["css=.bg-secondary > .mat-mdc-button-touch-target", "css:finder"],
+        ["xpath=//form/button/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "16b0e993-7551-42b7-9708-9d05dcc793e1",
+      "comment": "Preencher a caixa de mensagem através de JavaScript",
+      "command": "executeScript",
+      "target": "var el = document.getElementById('mat-input-serverApp0');  if (!el) {     throw new Error('Caixa de mensagem não encontrada'); }  var p = el; var setter = null;  while (p && !setter) {     var descriptor = Object.getOwnPropertyDescriptor(p, 'value');      if (descriptor && descriptor.set) {         setter = descriptor.set;     }      p = Object.getPrototypeOf(p); }  setter.call(el, 'Olá! Esta é uma mensagem de teste da US09.');  el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "6245b532-fca8-43a8-9fd2-6cdb5655f552",
+      "comment": "",
+      "command": "click",
+      "target": "css=.bg-secondary > .mat-mdc-button-touch-target",
+      "targets": [
+        ["css=.bg-secondary > .mat-mdc-button-touch-target", "css:finder"],
+        ["xpath=//form/button/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "9e3c2374-be8e-4559-8757-42d2a48447e8",
+      "comment": "",
+      "command": "mouseOut",
+      "target": "css=.bg-secondary > .mat-mdc-button-touch-target",
+      "targets": [
+        ["css=.bg-secondary > .mat-mdc-button-touch-target", "css:finder"],
+        ["xpath=//form/button/span[3]", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "aa0d9107-fb12-4cd6-bd76-5a4e6c70c373",
+      "comment": "",
+      "command": "click",
+      "target": "id=mat-input-serverApp0",
+      "targets": [
+        ["id=mat-input-serverApp0", "id"],
+        ["css=#mat-input-serverApp0", "css:finder"],
+        ["xpath=//textarea[@id='mat-input-serverApp0']", "xpath:attributes"],
+        ["xpath=//textarea", "xpath:position"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "2c4ec459-4f5d-4c9f-befa-3d97ffb97bf1",
+    "name": "UserStoryTest10",
+    "commands": [{
+      "id": "682f18ed-a695-4fdb-90b3-fd3f156e91d0",
+      "comment": "Abre página inicial",
+      "command": "open",
+      "target": "https://papergames.io/en/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "acf490d7-a84f-4c21-a0dd-bdded739172f",
+      "comment": "Abre menu Create tournment",
+      "command": "click",
+      "target": "css=.cdk-focused > .hide-if-collapsed",
+      "targets": [
+        ["css=.cdk-focused > .hide-if-collapsed", "css:finder"],
+        ["xpath=//ul[3]/li/a/span", "xpath:position"],
+        ["xpath=//span[contains(.,'Create tournament')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "d52a5547-c318-4f72-a242-ae9183b18f29",
+      "comment": "",
+      "command": "click",
+      "target": "css=.choice__label:nth-child(3)",
+      "targets": [
+        ["css=.choice__label:nth-child(3)", "css:finder"],
+        ["xpath=//label/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "48a6bb5a-3cc9-4ada-a6a5-db92085521af",
+      "comment": "",
+      "command": "mouseOver",
+      "target": "css=.tf__more-games",
+      "targets": [
+        ["css=.tf__more-games", "css:finder"],
+        ["xpath=(//button[@type='button'])[5]", "xpath:attributes"],
+        ["xpath=//section[3]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'+ More games')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "ee9e4f04-fd13-40e0-b33d-fb81d386e7a4",
+      "comment": "",
+      "command": "click",
+      "target": "css=.tf__more-games",
+      "targets": [
+        ["css=.tf__more-games", "css:finder"],
+        ["xpath=(//button[@type='button'])[5]", "xpath:attributes"],
+        ["xpath=//section[3]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'+ More games')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "5e289f06-c17b-4ee4-a4c3-c7a619686748",
+      "comment": "",
+      "command": "mouseOut",
+      "target": "css=.tf__more-games",
+      "targets": [
+        ["css=.tf__more-games", "css:finder"],
+        ["xpath=(//button[@type='button'])[5]", "xpath:attributes"],
+        ["xpath=//section[3]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Show fewer')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "1da6b75d-4b76-459f-bdd3-16b4751ed115",
+      "comment": "Seleciona o jogo Battleship",
+      "command": "click",
+      "target": "css=.mat-mdc-tooltip-trigger:nth-child(1) > .choice__label:nth-child(3)",
+      "targets": [
+        ["css=.mat-mdc-tooltip-trigger:nth-child(1) > .choice__label:nth-child(3)", "css:finder"],
+        ["xpath=//label/span", "xpath:position"]
+      ],
+      "value": ""
+    }, {
+      "id": "c3347088-3834-4151-8151-bf27cdd9c89b",
+      "comment": "Seleciona nome do torneio",
+      "command": "click",
+      "target": "css=.tf__suggestion:nth-child(2)",
+      "targets": [
+        ["css=.tf__suggestion:nth-child(2)", "css:finder"],
+        ["xpath=//button[@type='button']", "xpath:attributes"],
+        ["xpath=//div[2]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Battleship Friday Cup')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "db58f395-f40b-4bbb-8ed5-7ff45ecd775e",
+      "comment": "Cria o torneio",
+      "command": "click",
+      "target": "css=.btn-secondary",
+      "targets": [
+        ["css=.btn-secondary", "css:finder"],
+        ["xpath=(//button[@type='button'])[8]", "xpath:attributes"],
+        ["xpath=//aside/div[2]/button", "xpath:position"],
+        ["xpath=//button[contains(.,'Create and share')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }]
+  }, {
+    "id": "2c0f515c-c75e-4395-ade1-7ddca3e35d2d",
+    "name": "UserStoryTest11",
+    "commands": [{
+      "id": "13ee559e-b617-401e-8597-3ff65b7a01b4",
+      "comment": "Abre pagina inicial",
+      "command": "open",
+      "target": "https://papergames.io/en/",
+      "targets": [],
+      "value": ""
+    }, {
+      "id": "489d1c4b-aafd-48fe-b505-24fe45a6f089",
+      "comment": "Abre menu My tounments",
+      "command": "click",
+      "target": "css=.cdk-focused > .hide-if-collapsed",
+      "targets": [
+        ["css=.cdk-focused > .hide-if-collapsed", "css:finder"],
+        ["xpath=//ul[3]/li[2]/a/span", "xpath:position"],
+        ["xpath=//span[contains(.,'My tournaments')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }, {
+      "id": "8a6fc94b-5525-4a38-b3d4-f501d2b9322b",
+      "comment": "Seleciona Torneio de teste",
+      "command": "click",
+      "target": "linkText=Torneio Teste US10",
+      "targets": [
+        ["linkText=Torneio Teste US10", "linkText"],
+        ["css=.mat-mdc-row:nth-child(6) .stretched-link", "css:finder"],
+        ["xpath=//a[contains(text(),'Torneio Teste US10')]", "xpath:link"],
+        ["xpath=//a[contains(@href, '/en/t/6Nq59unYE')]", "xpath:href"],
+        ["xpath=//tr[6]/td/a", "xpath:position"],
+        ["xpath=//a[contains(.,'Torneio Teste US10')]", "xpath:innerText"]
+      ],
+      "value": ""
+    }]
+  }],
+  "suites": [{
+    "id": "ef683f00-f1c0-42ab-b793-036654f10d9d",
+    "name": "Default Suite",
+    "persistSession": false,
+    "parallel": false,
+    "timeout": 300,
+    "tests": []
+  }],
+  "urls": ["https://papergames.io/en"],
+  "plugins": []
+}
