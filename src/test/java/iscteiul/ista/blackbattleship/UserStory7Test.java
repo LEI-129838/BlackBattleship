@@ -1,6 +1,5 @@
 package iscteiul.ista.blackbattleship;
 
-import iscteiul.ista.blackbattleship.userstories129840.UserStory7;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

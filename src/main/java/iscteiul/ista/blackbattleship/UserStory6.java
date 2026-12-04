@@ -1,4 +1,4 @@
-package iscteiul.ista.blackbattleship.userstories129840;
+package iscteiul.ista.blackbattleship;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
@@ -11,19 +11,26 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 
 /**
- * Page Object para a User Story 07 ({@code UserStoryTest7}): criar e copiar uma ligação (link)
- * de convite privada para desafiar um colega do grupo.
+ * Page Object para a User Story 06 ({@code UserStoryTest6}): editar as opções de jogo
+ * antes de iniciar a partida para variar a duração do jogo.
  */
-public class UserStory7 {
+public class UserStory6 {
 
     /** URL da página do jogo Battleship. */
     public static final String BATTLESHIP_URL = "https://papergames.io/en/battleship";
 
-    /** Localizador CSS do botão "Play with Friend". */
-    private static final String PLAY_WITH_FRIEND_CSS = ".pg-card > .w-100:nth-child(1) .flex-grow-1";
+    /** Localizador CSS do botão de definições. */
+    private static final String SETTINGS_BUTTON_CSS = ".cdk-focused > .mat-mdc-button-touch-target";
 
-    /** Localizador XPath do botão "Play with Friend". */
-    private static final String PLAY_WITH_FRIEND_XPATH = "//app-juicy-button/button/span[2]/span";
+    /** Localizador XPath do botão de definições. */
+    private static final String SETTINGS_BUTTON_XPATH = "//app-juicy-button[2]/button/span[2]/button/span[3]";
+
+    /** Localizador CSS do botão "Custom options". */
+    private static final String CUSTOM_OPTIONS_BUTTON_CSS = ".btn-sm:nth-child(2)";
+
+    /** Localizador XPath do botão "Custom options". */
+    private static final String CUSTOM_OPTIONS_BUTTON_XPATH =
+            "//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div[4]/button[2]";
 
     private final WebDriver driver;
     private final WebDriverWait wait;
@@ -34,7 +41,7 @@ public class UserStory7 {
      *
      * @param driver instância ativa do {@link WebDriver}
      */
-    public UserStory7(WebDriver driver) {
+    public UserStory6(WebDriver driver) {
         this(driver, Duration.ofSeconds(10), 600L);
     }
 
@@ -45,7 +52,7 @@ public class UserStory7 {
      * @param timeout      tempo máximo de espera explícita
      * @param humanDelayMs pausa em milissegundos entre ações
      */
-    public UserStory7(WebDriver driver, Duration timeout, long humanDelayMs) {
+    public UserStory6(WebDriver driver, Duration timeout, long humanDelayMs) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, timeout);
         this.humanDelayMs = humanDelayMs;
@@ -65,15 +72,25 @@ public class UserStory7 {
     }
 
     /**
-     * Clica em "Play with Friend" para iniciar o fluxo de convite privado.
+     * Abre as definições do jogo.
      */
-    public void clickPlayWithFriend() {
-        WebElement button;
-        try {
-            button = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector(PLAY_WITH_FRIEND_CSS)));
-        } catch (Exception ignored) {
-            button = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(PLAY_WITH_FRIEND_XPATH)));
-        }
+    public void openSettings() {
+        WebElement button = clickWithFallback(
+                By.cssSelector(SETTINGS_BUTTON_CSS),
+                By.xpath(SETTINGS_BUTTON_XPATH)
+        );
+        button.click();
+        pauseHuman();
+    }
+
+    /**
+     * Clica na opção "Custom options" para aceder às definições personalizadas da partida.
+     */
+    public void clickCustomOptions() {
+        WebElement button = clickWithFallback(
+                By.cssSelector(CUSTOM_OPTIONS_BUTTON_CSS),
+                By.xpath(CUSTOM_OPTIONS_BUTTON_XPATH)
+        );
         button.click();
         pauseHuman();
     }
@@ -86,6 +103,14 @@ public class UserStory7 {
     public boolean isOnBattleshipPage() {
         wait.until(ExpectedConditions.urlContains("/en/battleship"));
         return driver.getCurrentUrl().contains("/en/battleship");
+    }
+
+    private WebElement clickWithFallback(By primary, By fallback) {
+        try {
+            return wait.until(ExpectedConditions.elementToBeClickable(primary));
+        } catch (Exception ignored) {
+            return wait.until(ExpectedConditions.elementToBeClickable(fallback));
+        }
     }
 
     private void waitForPageReady() {

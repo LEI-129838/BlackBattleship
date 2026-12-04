@@ -1,4 +1,4 @@
-package iscteiul.ista.blackbattleship.userstories129840;
+package iscteiul.ista.blackbattleship;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Dimension;
@@ -11,26 +11,19 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 
 /**
- * Page Object para a User Story 06 ({@code UserStoryTest6}): editar as opções de jogo
- * antes de iniciar a partida para variar a duração do jogo.
+ * Page Object para a User Story 05 ({@code UserStoryTest5}): posicionar manualmente os navios
+ * na grelha antes de a partida começar em {@code papergames.io/en/battleship}.
  */
-public class UserStory6 {
+public class UserStory5 {
 
     /** URL da página do jogo Battleship. */
     public static final String BATTLESHIP_URL = "https://papergames.io/en/battleship";
 
-    /** Localizador CSS do botão de definições. */
-    private static final String SETTINGS_BUTTON_CSS = ".cdk-focused > .mat-mdc-button-touch-target";
+    /** Localizador CSS do botão "Play vs Robot" para entrar no fluxo de preparação/grelha. */
+    private static final String PLAY_VS_ROBOT_FRONT_CSS = ".w-100:nth-child(2) > .btn > .front";
 
-    /** Localizador XPath do botão de definições. */
-    private static final String SETTINGS_BUTTON_XPATH = "//app-juicy-button[2]/button/span[2]/button/span[3]";
-
-    /** Localizador CSS do botão "Custom options". */
-    private static final String CUSTOM_OPTIONS_BUTTON_CSS = ".btn-sm:nth-child(2)";
-
-    /** Localizador XPath do botão "Custom options". */
-    private static final String CUSTOM_OPTIONS_BUTTON_XPATH =
-            "//mat-dialog-container[@id='mat-mdc-dialog-serverApp0']/div/div/app-game-settings-dialog/form/app-dialog-layout/div/section/div/div/div[2]/div[4]/button[2]";
+    /** Localizador XPath de apoio para o botão "Play vs Robot". */
+    private static final String PLAY_VS_ROBOT_FRONT_XPATH = "//app-juicy-button[2]/button/span[2]";
 
     private final WebDriver driver;
     private final WebDriverWait wait;
@@ -41,7 +34,7 @@ public class UserStory6 {
      *
      * @param driver instância ativa do {@link WebDriver}
      */
-    public UserStory6(WebDriver driver) {
+    public UserStory5(WebDriver driver) {
         this(driver, Duration.ofSeconds(10), 600L);
     }
 
@@ -52,7 +45,7 @@ public class UserStory6 {
      * @param timeout      tempo máximo de espera explícita
      * @param humanDelayMs pausa em milissegundos entre ações
      */
-    public UserStory6(WebDriver driver, Duration timeout, long humanDelayMs) {
+    public UserStory5(WebDriver driver, Duration timeout, long humanDelayMs) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, timeout);
         this.humanDelayMs = humanDelayMs;
@@ -72,25 +65,15 @@ public class UserStory6 {
     }
 
     /**
-     * Abre as definições do jogo.
+     * Clica em "Play vs Robot" para iniciar a preparação da partida e aceder à grelha.
      */
-    public void openSettings() {
-        WebElement button = clickWithFallback(
-                By.cssSelector(SETTINGS_BUTTON_CSS),
-                By.xpath(SETTINGS_BUTTON_XPATH)
-        );
-        button.click();
-        pauseHuman();
-    }
-
-    /**
-     * Clica na opção "Custom options" para aceder às definições personalizadas da partida.
-     */
-    public void clickCustomOptions() {
-        WebElement button = clickWithFallback(
-                By.cssSelector(CUSTOM_OPTIONS_BUTTON_CSS),
-                By.xpath(CUSTOM_OPTIONS_BUTTON_XPATH)
-        );
+    public void clickPlayVsRobot() {
+        WebElement button;
+        try {
+            button = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector(PLAY_VS_ROBOT_FRONT_CSS)));
+        } catch (Exception ignored) {
+            button = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(PLAY_VS_ROBOT_FRONT_XPATH)));
+        }
         button.click();
         pauseHuman();
     }
@@ -103,14 +86,6 @@ public class UserStory6 {
     public boolean isOnBattleshipPage() {
         wait.until(ExpectedConditions.urlContains("/en/battleship"));
         return driver.getCurrentUrl().contains("/en/battleship");
-    }
-
-    private WebElement clickWithFallback(By primary, By fallback) {
-        try {
-            return wait.until(ExpectedConditions.elementToBeClickable(primary));
-        } catch (Exception ignored) {
-            return wait.until(ExpectedConditions.elementToBeClickable(fallback));
-        }
     }
 
     private void waitForPageReady() {
